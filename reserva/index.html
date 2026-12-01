@@ -99,7 +99,7 @@ footer .shell{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
   <ul class="terms">
    <li><span>Obras</span>Originales únicos, firmados, con certificado de autenticidad.</li>
    <li><span>Formato</span>Óleo sobre lienzo, 80 × 110 cm cada una. Se entregan con bastidor y enmarcadas.</li>
-   <li><span>Señal</span>La reserva queda confirmada cuando se recibe la señal del 30 %. Hasta entonces, la obra sigue disponible. El resto se paga antes de la entrega.</li>
+   <li><span>Señal</span>La reserva queda confirmada cuando se recibe la señal del 30 %. Hasta entonces, la obra sigue disponible. El resto se paga en efectivo el día de la entrega.</li>
    <li><span>Pago</span>Por Bizum. Al enviar el formulario te llega un email con el importe y los datos.</li>
    <li><span>Entrega</span>Recogida en el estudio o entrega en mano en Madrid sin coste. Envíos a otras ciudades, aparte.</li>
   </ul>
@@ -147,7 +147,7 @@ const radios=[...document.querySelectorAll('input[name=obra]')];
 if(pre){const r=radios[{'01':0,'02':1,'diptico':2}[pre]];if(r)r.checked=true;}
 const sig=document.getElementById('signal');
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';
-function upd(){const r=radios.find(x=>x.checked);if(r){const p=+r.dataset.p;sig.textContent='Señal (30 %): '+fmt(Math.round(p*.3))+' · resto antes de la entrega: '+fmt(p-Math.round(p*.3));}}
+function upd(){const r=radios.find(x=>x.checked);if(r){const p=+r.dataset.p;sig.textContent='Señal (30 %): '+fmt(Math.round(p*.3))+' · resto en efectivo en la entrega: '+fmt(p-Math.round(p*.3));}}
 radios.forEach(r=>r.addEventListener('change',upd));upd();
 if(document.body.classList.contains('ok'))document.getElementById('caja').scrollIntoView();
 </script>
