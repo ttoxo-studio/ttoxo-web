@@ -243,7 +243,7 @@ dialog::backdrop{background:rgba(23,23,23,.86)}
   <div class="shell launch-in">
    <div class="launch-txt">
     <p class="eyebrow"><b>Próximamente</b>HOLLOW № 01 — 02</p>
-    <h2>Las dos primeras obras<br><em>salen en febrero.</em></h2>
+    <h2>Las dos primeras obras<br><em>salen el 22 de febrero.</em></h2>
     <p class="launch-note">Si te interesa alguna, puedes reservarla antes de que se presenten.</p>
    </div>
    <div>
@@ -430,7 +430,7 @@ const card = (w, i, set) => `<button type="button" class="card${w.wide?" wide":"
  <h3>${esc(w.t)}</h3></button>`;
 
 /* ── CUENTA ATRÁS ── cambia la fecha aquí (hora de Madrid) */
-const LANZAMIENTO = new Date("2027-02-01T00:00:00+01:00");
+const LANZAMIENTO = new Date("2027-02-22T00:00:00+01:00");
 const tick = () => {
  const ms = Math.max(0, LANZAMIENTO - new Date());
  const d = Math.floor(ms/864e5), hh = Math.floor(ms/36e5)%24, mm = Math.floor(ms/6e4)%60;
