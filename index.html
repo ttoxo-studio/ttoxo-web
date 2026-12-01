@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f1eb">
+<meta name="description" content="ttoxo — pintor en Madrid. HOLLOW, proyecto 2027: porcelana y piel, óleo sobre lienzo.">
+<meta property="og:title" content="HOLLOW by ttoxo">
+<meta property="og:description" content="Beautiful things. Empty inside. Pintura al óleo · Madrid 2027">
+<meta property="og:image" content="https://ttoxo.art/img/hero.jpg">
+<title>HOLLOW by ttoxo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231649d8'/%3E%3Ctext x='7' y='47' font-family='Arial' font-size='37' fill='%23f2f1eb'%3EOXO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the artist's own brand — cool, editorial, a little ironic.
+   IDEA: a studio archive / object index: works catalogued like fragile pieces.
+   PICTURE: the porcelain face (hero) and the works themselves; empty slots look like crated pieces.
+   COLOUR and TYPE: HOLLOW system — porcelain #f2f1eb, ink #171717, cobalt #1649d8, red stamp #c6383e; Space Grotesk + DM Mono.
+   LAYOUT: hero, ticker, Hollow, Obra, Proceso, Sobre mí, Contacto, footer. */
+:root{--paper:#f2f1eb;--paper2:#e8e6df;--ink:#171717;--blue:#1649d8;--blue2:#8eaaff;--red:#c6383e;--gray:#6f7275;--line:rgba(23,23,23,.22);--mono:"DM Mono",ui-monospace,monospace;--sans:"Space Grotesk",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.shell{width:min(1320px,calc(100% - 2*max(5vw,18px)));margin-inline:auto}
+.mono,.eyebrow{font-family:var(--mono);letter-spacing:.06em}
+.eyebrow{font-size:12px;text-transform:uppercase;margin:0 0 18px;color:var(--gray)}
+.eyebrow b{color:var(--blue);font-weight:500;margin-right:10px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* top + nav */
+.topline{display:flex;justify-content:space-between;gap:12px;padding:9px max(5vw,18px);background:var(--ink);color:var(--paper);font:11px var(--mono);letter-spacing:.12em}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#61ad6c;margin:0 6px 1px 8px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(242,241,235,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .shell{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.wordmark{display:flex;flex-direction:column;line-height:.83}
+.hollow{font-size:32px;font-weight:700;letter-spacing:-.09em;color:var(--blue)}
+.hollow span{font-weight:400;-webkit-text-stroke:1.3px var(--blue);color:transparent}
+.by{font-size:18px;font-weight:600;letter-spacing:-.06em}
+.by i{font-style:normal;color:var(--blue)}
+.links{display:flex;gap:28px;font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.links a{padding:12px 0;transition:color .2s}.links a:hover{color:var(--blue)}
+.ig{font:12px var(--mono);letter-spacing:.06em;padding:12px 0}.ig span{color:var(--blue);margin-left:6px}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;background:none;cursor:pointer;place-items:center}
+.burger i{display:block;width:16px;height:1.5px;background:var(--ink);box-shadow:0 5px 0 var(--ink),0 -5px 0 var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(36px,5vw,72px) 0 clamp(48px,6vw,88px)}
+.hero h1{font-size:clamp(58px,8.4vw,124px);line-height:.84;letter-spacing:-.085em;margin:0;font-weight:600}
+.hero h1 em{font-style:normal;font-weight:400;color:var(--blue)}
+.hero-sub{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:36px;max-width:420px}
+.hero-sub p{margin:0;font-size:17px;line-height:1.5}
+.round{flex:none;width:48px;height:48px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:20px;transition:.2s}
+.round:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(3px)}
+.frame{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:#dad7d0}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-frame{aspect-ratio:4/4.3}
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}.duo .frame{aspect-ratio:3/4}
+.portrait{margin-top:36px;aspect-ratio:4/5;max-width:420px;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait-cap{font:12px var(--mono);color:#c5d3ff;margin-top:10px;letter-spacing:.06em}
+.tag{position:absolute;left:16px;color:#fff;font:11px var(--mono);letter-spacing:.1em;text-shadow:0 1px 6px #0007;z-index:2}
+.tag b{font-weight:500;color:var(--blue2);margin-left:6px}
+.t1{top:16px}.t2{bottom:16px}
+.corner{position:absolute;width:22px;height:22px;border:0 solid #fff;z-index:2}
+.c1{top:14px;right:14px;border-width:1px 1px 0 0}.c2{bottom:14px;right:14px;border-width:0 1px 1px 0}
+/* placeholder art when an image is missing */
+.ph{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 42%,#fbfaf6 0 22%,#e9e5dc 38%,transparent 60%),linear-gradient(160deg,#dcd8cf,#c9c5bc);display:grid;place-items:center}
+.ph::before{content:"";position:absolute;width:62%;height:16%;left:16%;top:30%;background:var(--blue);border-radius:40% 60% 50% 50%;transform:rotate(-14deg);filter:blur(.4px);opacity:.92}
+.ph::after{content:"";position:absolute;width:18%;height:12%;left:30%;top:58%;background:#ddb0ad;border-radius:50%;filter:blur(6px)}
+
+.ticker{overflow:hidden;background:var(--blue);color:var(--paper);white-space:nowrap;padding:14px 0;font-weight:600;font-size:14px;letter-spacing:.09em}
+.track{width:max-content;animation:marquee 34s linear infinite}
+.track span{margin:0 24px;color:var(--blue2)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}}
+
+/* sections */
+.sec{padding:clamp(64px,9vw,120px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+h2{font-size:clamp(44px,6.4vw,86px);line-height:.92;letter-spacing:-.075em;font-weight:500;margin:0;text-wrap:balance}
+h2 em{font-style:normal;font-weight:400;color:var(--blue)}
+.note{max-width:420px;margin:0;color:#4a4a4a;font-size:16px}
+
+/* works grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.card .pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:#dad7d0}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .pic img{transform:scale(1.035)}
+.card.wide{grid-column:span 2}.card.wide .pic{aspect-ratio:16/10}
+.crate{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(127deg,#dedbd3 0 16px,#e6e3dc 16px 30px)}
+.crate span{border:1px solid var(--red);color:var(--red);font:500 12px/1.2 var(--mono);letter-spacing:.08em;padding:8px 12px;transform:rotate(-7deg);background:rgba(242,241,235,.7);text-align:center}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font:12px var(--mono);letter-spacing:.05em;color:var(--gray)}
+.card h3{font-size:24px;line-height:1.08;font-weight:500;letter-spacing:-.045em;margin:8px 0 0}
+.chip{font:11px var(--mono);letter-spacing:.06em;padding:3px 8px;border-radius:20px;background:var(--paper2);color:var(--ink);white-space:nowrap}
+.chip.av{background:#dfe7ff;color:var(--blue)}.chip.sold{background:#f3dcdc;color:var(--red)}
+.hollow-sec{border-top:1px solid var(--line)}
+.series-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);margin:0 0 48px;padding-top:28px;border-top:1px solid var(--line)}
+.series-copy p{margin:0;font-size:17px;max-width:520px}
+.series-copy .big{font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.03em;max-width:none}
+
+blockquote.big{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.22;letter-spacing:-.03em}
+.series-copy div p{margin:0 0 14px}
+.keys{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.keys li{padding:16px 18px 18px 0;border-bottom:1px solid var(--line);font-size:15px;color:#4a4a4a}
+.keys b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-size:16px}
+.status{margin-bottom:48px;padding:20px;background:var(--ink);color:var(--paper)}
+.status-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em}
+.status-row b{color:var(--blue2);font-weight:500}
+.status .small{color:#9a9a9a;margin-top:8px}
+.bar{height:8px;background:#333;margin-top:14px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--blue);background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.18) 6px 12px)}
+.diario{background:var(--paper2)}
+.entries{border-top:1px solid var(--ink)}
+.entry{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,380px);gap:clamp(16px,3vw,40px);padding:28px 0;border-bottom:1px solid var(--line)}
+.entry time{font:12px var(--mono);letter-spacing:.08em;color:var(--blue);padding-top:6px}
+.entry h3{font-size:26px;line-height:1.08;letter-spacing:-.045em;font-weight:500;margin:0 0 10px}
+.entry p{margin:0 0 10px;max-width:620px;color:#3f3f3f}
+.entry .tags{font:11px var(--mono);letter-spacing:.08em;color:var(--gray)}
+.figs{display:grid;gap:8px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.entry figure{margin:0;overflow:hidden;background:#dad7d0}
+.entry figure img{width:100%;height:auto}
+.launch{background:var(--ink);color:var(--paper);padding:clamp(48px,6vw,80px) 0}
+.launch-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+.launch .eyebrow{color:#9a9a9a}.launch .eyebrow b{color:var(--blue2)}
+.launch h2{font-size:clamp(36px,4.6vw,64px)}.launch h2 em{color:var(--blue2)}
+.launch-note{color:#c9c9c9;margin:18px 0 0;max-width:440px}
+.count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #444;border-bottom:1px solid #444}
+.count div{padding:18px 0;text-align:left}
+.count b{display:block;font-size:clamp(44px,5.5vw,76px);line-height:1;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.count span{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#9a9a9a}
+.reserve{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:22px;background:var(--blue);color:#fff;font:500 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:background .2s}
+.reserve:hover{background:#2a5ef0}
+.launch-mail{font-size:12px;color:#8a8a8a;margin:10px 0 0;text-align:center}
+/* obra */
+.obra{background:var(--paper2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:12px var(--mono);letter-spacing:.06em;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:30px;background:none;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+
+/* proceso */
+.proc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,8vw,120px);align-items:center}
+.proc p{max-width:420px;color:#454545}
+.link{display:inline-flex;align-items:center;min-height:44px;font:12px var(--mono);letter-spacing:.08em;border-bottom:1px solid var(--ink)}
+.link span{color:var(--blue);margin-left:10px;font:16px var(--sans)}
+.swatches{display:flex;gap:6px;margin-top:14px}
+.sw{flex:1;height:36px;position:relative}
+.sw i{position:absolute;right:5px;bottom:4px;font:10px var(--mono);font-style:normal;color:#fff;mix-blend-mode:difference}
+.cap{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:12px var(--mono);color:var(--gray)}
+
+/* sobre */
+.about{background:var(--blue);color:var(--paper)}
+.about .eyebrow{color:#c5d3ff}.about .eyebrow b{color:#fff}
+.about-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,10vw,140px)}
+.about h2 em{color:var(--blue2)}
+.about-text p{font-size:17px;margin:0 0 18px;max-width:480px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font:12px var(--mono);letter-spacing:.08em;color:#c5d3ff}
+
+/* contacto */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,90px);align-items:end}
+.mail{display:block;font-size:clamp(26px,4.2vw,56px);letter-spacing:-.05em;line-height:1.05;border-bottom:2px solid var(--ink);padding-bottom:10px;overflow-wrap:anywhere;transition:color .2s}
+.mail:hover{color:var(--blue)}
+.reasons{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.reasons li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.reasons li span{font:12px var(--mono);color:var(--gray)}
+.stamp{display:inline-flex;gap:8px;align-items:center;margin-top:36px;border:1px solid var(--red);color:var(--red);font:bold 12px/1.1 var(--mono);padding:8px 12px;transform:rotate(-6deg)}
+
+footer{border-top:1px solid var(--line)}
+footer .shell{display:grid;grid-template-columns:auto 1fr auto auto;gap:24px 48px;align-items:center;padding:40px 0;font:12px var(--mono);letter-spacing:.06em}
+footer .mid span{color:var(--blue)}
+
+/* lightbox */
+dialog{border:0;padding:0;max-width:min(1100px,94vw);width:100%;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(23,23,23,.86)}
+.lb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.lb .pic{position:relative;min-height:320px;background:#dad7d0}
+.lb .pic img{width:100%;height:100%;max-height:82vh;object-fit:contain;background:#1b1b1b}
+.lb .info{padding:28px}
+.lb h3{font-size:30px;letter-spacing:-.05em;line-height:1.05;margin:6px 0 16px;font-weight:500}
+.lb dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 20px;font-size:15px}
+.lb dt{font:12px var(--mono);color:var(--gray);padding-top:3px}.lb dd{margin:0}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:20px;cursor:pointer;z-index:3}
+
+@media (max-width:900px){
+ .launch-in{grid-template-columns:minmax(0,1fr)}
+ .keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .entry{grid-template-columns:minmax(0,1fr)}.figs{max-width:480px}
+ .links,.ig{display:none}.burger{display:grid}
+ .links.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 16px}
+ .links.open a{border-bottom:1px solid var(--line)}
+ .hero,.series-copy,.proc,.about-in,.contact-grid{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .shell{grid-template-columns:1fr 1fr}
+ .lb{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+ .keys{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:minmax(0,1fr)}.card.wide{grid-column:auto}.card.wide .pic{aspect-ratio:4/5}
+ .topline span:first-child{display:none}
+ footer .shell{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="topline"><span>PINTURA AL ÓLEO · MADRID</span><span>WORK IN PROGRESS <i class="dot"></i>NADA ESTÁ TERMINADO</span></div>
+
+<header class="nav">
+ <div class="shell">
+  <a class="wordmark" href="#inicio" aria-label="HOLLOW by ttoxo, inicio"><span class="hollow">H<span>O</span>L<span>L</span>OW</span><span class="by">by tto<i>x</i>o</span></a>
+  <nav class="links" id="links" aria-label="Navegación principal">
+   <a href="#hollow">Hollow</a><a href="#diario">Diario</a><a href="#obra" id="navObra" hidden>Obra</a><a href="#proceso">Proceso</a><a href="#sobre">Sobre ttoxo</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="ig" href="https://www.instagram.com/ttoxo_studio/" target="_blank" rel="noreferrer">@ttoxo_studio<span>↗</span></a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><i></i></button>
+ </div>
+</header>
+
+<main>
+ <section class="hero shell" id="inicio">
+  <div>
+   <p class="eyebrow"><b>[ 001 — 027 ]</b>HOLLOW by ttoxo</p>
+   <h1>Beautiful<br>things.<br><em>Empty inside.</em></h1>
+   <div class="hero-sub">
+    <p>Un proyecto de pintura al óleo que se está haciendo ahora mismo. Nada está terminado todavía: esta web cambia al mismo ritmo que los cuadros.</p>
+    <a class="round" href="#hollow" aria-label="Ver la serie">↓</a>
+   </div>
+  </div>
+  <div class="frame hero-frame">
+   <div class="ph" aria-hidden="true"></div>
+   <img src="img/hero.jpg" alt="Las dos primeras obras de HOLLOW colgadas en el estudio" onerror="this.remove()" style="position:relative">
+   <span class="tag t1">HOLLOW <b>№ 01 — 02</b></span>
+   <span class="tag t2">DÍPTICO · ÓLEO · 80 × 110 CM</span>
+   <span class="corner c1"></span><span class="corner c2"></span>
+  </div>
+ </section>
+
+ <div class="ticker" aria-hidden="true"><div class="track">HOLLOW BY TTOXO <span>✳</span> BEAUTIFUL THINGS. EMPTY INSIDE. <span>✳</span> MADRID 2027 <span>✳</span> HANDLE WITH CARE <span>✳</span> HOLLOW BY TTOXO <span>✳</span> BEAUTIFUL THINGS. EMPTY INSIDE. <span>✳</span> MADRID 2027 <span>✳</span> HANDLE WITH CARE <span>✳</span></div></div>
+
+ <section class="launch" aria-label="Cuenta atrás">
+  <div class="shell launch-in">
+   <div class="launch-txt">
+    <p class="eyebrow"><b>Próximamente</b>HOLLOW № 01 — 02</p>
+    <h2>Las dos primeras obras<br><em>salen en febrero.</em></h2>
+    <p class="launch-note">Si te interesa alguna, puedes reservarla antes de que se presenten.</p>
+   </div>
+   <div>
+    <div class="count" id="count" aria-live="off">
+     <div><b id="cd-d">--</b><span>días</span></div>
+     <div><b id="cd-h">--</b><span>horas</span></div>
+     <div><b id="cd-m">--</b><span>min</span></div>
+    </div>
+    <a class="reserve" href="mailto:info@antoniomarin.art?subject=Reserva%20HOLLOW%20%E2%84%96%2001%20%E2%80%94%2002">Reservar antes que nadie ↗</a>
+    <p class="mono launch-mail">info@antoniomarin.art</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec hollow-sec" id="hollow">
+  <div class="shell">
+   <div class="head">
+    <div><p class="eyebrow"><b>Serie</b>2027 · en proceso</p><h2>HOLLOW<br><em>porcelana y piel.</em></h2></div>
+    <p class="note">Las obras aparecen aquí a medida que salen del estudio. Lo que todavía no se puede enseñar, viaja en caja.</p>
+   </div>
+   <div class="series-copy">
+    <blockquote class="big">Hemos perdido la cabeza. La cambiamos por una de porcelana: bonita, brillante, vacía. La que enseñamos. Pero la cara de verdad no se fue; bajó a la piel, donde nadie mira.</blockquote>
+    <div>
+     <p>HOLLOW es una serie de óleos que se pinta a lo largo de 2027. Defiende el amor frente a una sociedad separada e individualista, en la que nadie hace nada por nadie sin interés.</p>
+     <p>La serie empieza en el vacío y busca el momento en que la porcelana se rompe y vuelve a entrar la luz.</p>
+    </div>
+   </div>
+   <ul class="keys">
+    <li><b>Cabeza de porcelana</b>La imagen que enseñamos: bonita, brillante, hueca, fabricada en serie.</li>
+    <li><b>Cara en la piel</b>Quien somos de verdad, bajado al cuerpo.</li>
+    <li><b>Plástico</b>Protegidos como un producto, para no tocar ni que nos toquen.</li>
+    <li><b>Cosas banales</b>El interés y el consumo que ocupan el sitio de la cabeza.</li>
+    <li><b>Luz cálida</b>El amor. Solo cae sobre la piel.</li>
+    <li><b>Porcelana rota</b>El final: volver a ser vulnerable.</li>
+   </ul>
+   <div class="status" aria-label="Estado de la serie">
+    <div class="status-row"><span class="mono">ESTADO DE LA SERIE · DIC 2026</span><span class="mono"><b>2</b> en el caballete · <b>0</b> terminadas · <b>12</b> previstas</span></div>
+    <div class="bar"><i style="width:9%"></i></div>
+    <div class="status-row mono small"><span>EMPIEZA · NOV 2026</span><span>MUESTRA · FINAL DE 2027</span></div>
+   </div>
+   <div class="grid" id="hollowGrid"></div>
+  </div>
+ </section>
+
+ <section class="sec obra" id="obra" hidden>
+  <div class="shell">
+   <div class="head">
+    <div><p class="eyebrow"><b>Obra</b>pintura</p><h2>Óleo sobre<br><em>lienzo.</em></h2></div>
+    <p class="note">Pintura figurativa anterior a HOLLOW y piezas sueltas. Si una obra te interesa, escríbeme.</p>
+   </div>
+   <div class="filters" role="group" aria-label="Filtrar obra">
+    <button type="button" data-f="all" aria-pressed="true">Todas</button>
+    <button type="button" data-f="Disponible" aria-pressed="false">Disponibles</button>
+    <button type="button" data-f="Vendida" aria-pressed="false">Vendidas</button>
+   </div>
+   <div class="grid" id="obraGrid"></div>
+  </div>
+ </section>
+
+ <section class="sec diario" id="diario">
+  <div class="shell">
+   <div class="head">
+    <div><p class="eyebrow"><b>Diario</b>de estudio</p><h2>Cómo se está<br><em>haciendo.</em></h2></div>
+    <p class="note">Notas desde el estudio, en orden: lo que se decide, lo que se prueba y lo que sale mal. La entrada más reciente va primero.</p>
+   </div>
+   <div class="entries" id="entries"></div>
+  </div>
+ </section>
+
+ <section class="sec shell" id="proceso">
+  <div class="proc">
+   <div>
+    <p class="eyebrow"><b>Proceso</b>estudio abierto</p>
+    <h2>El estudio<br><em>también es obra.</em></h2>
+    <p>Paneles de pruebas, texturas, frases, tatuajes y manchas que no se esconden. Antes de cada cuadro hay un lienzo grande de ensayos, y de ahí sale todo lo demás.</p>
+    <a class="link" href="https://www.instagram.com/ttoxo_studio/" target="_blank" rel="noreferrer">SEGUIR EL PROCESO EN INSTAGRAM <span>↗</span></a>
+   </div>
+   <div>
+    <div class="duo">
+     <div class="frame">
+      <div class="ph" aria-hidden="true"></div>
+      <img src="img/proceso.jpg" alt="Detalle de la cabeza de porcelana, con el dibujo y el spray todavía a la vista" loading="lazy" onerror="this.remove()" style="position:relative">
+      <span class="tag t1">DETALLE <b>№ 02</b></span>
+      <span class="corner c1"></span><span class="corner c2"></span>
+     </div>
+     <div class="frame">
+      <div class="ph" aria-hidden="true"></div>
+      <img src="img/detalle.jpg" alt="Detalle de los ojos y la piel pintados al óleo" loading="lazy" onerror="this.remove()" style="position:relative">
+      <span class="tag t2">PIEL · ÓLEO</span>
+     </div>
+    </div>
+    <div class="swatches" aria-label="Paleta de HOLLOW">
+     <span class="sw" style="background:#f2f1eb;border:1px solid #d6d3ca"><i>#F2F1EB</i></span>
+     <span class="sw" style="background:#1649d8"><i>#1649D8</i></span>
+     <span class="sw" style="background:#c6383e"><i>#C6383E</i></span>
+     <span class="sw" style="background:#ddb0ad"><i>#DDB0AD</i></span>
+     <span class="sw" style="background:#3e6a41"><i>#3E6A41</i></span>
+     <span class="sw" style="background:#171717"><i>#171717</i></span>
+    </div>
+    <div class="cap"><span>SUPERFICIE / 01</span><span>ÓLEO · PORCELANA · PIEL</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec about" id="sobre">
+  <div class="shell about-in">
+   <div><p class="eyebrow"><b>Sobre</b>el artista</p><h2>tto<em>x</em>o.</h2>
+    <div class="portrait"><img src="img/ttoxo.jpg" alt="ttoxo en su estudio de Madrid, junto a HOLLOW № 01" loading="lazy"></div>
+    <p class="portrait-cap">EN EL ESTUDIO · MADRID</p></div>
+   <div class="about-text">
+    <p>ttoxo (Antonio Marín) es un pintor figurativo que vive y trabaja en Madrid. Pinta al óleo, por lo general en gran formato, y su trabajo gira en torno a la figura, la piel y la luz.</p>
+    <p>Construye sus imágenes a partir de fotografía, collage y herramientas digitales, y las lleva al lienzo con técnica tradicional. Le interesa el choque entre lo que se enseña y lo que se esconde: superficies perfectas, objetos de consumo y cuerpos frágiles.</p>
+    <p>Ahora mismo está pintando HOLLOW, una serie sobre la porcelana y la piel, el deseo y el vacío, que irá creciendo durante 2027.</p>
+    <div class="facts"><span>ÓLEO SOBRE LIENZO</span><span>FIGURATIVO</span><span>MADRID</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec shell" id="contacto">
+  <div class="head"><div><p class="eyebrow"><b>Contacto</b>escríbeme</p><h2>Hablemos.</h2></div></div>
+  <div class="contact-grid">
+   <div>
+    <a class="mail" href="mailto:info@antoniomarin.art">info@antoniomarin.art</a>
+    <p class="note" style="margin-top:16px">Respondo personalmente. También por Instagram: <a class="link" style="border:0;min-height:0" href="https://www.instagram.com/ttoxo_studio/" target="_blank" rel="noreferrer">@ttoxo_studio<span>↗</span></a></p>
+   </div>
+   <div>
+    <ul class="reasons">
+     <li>Obra disponible<span>precios y medidas</span></li>
+     <li>Encargos<span>retrato y figura</span></li>
+     <li>Exposiciones y prensa<span>dossier a petición</span></li>
+    </ul>
+    <span class="stamp">HANDLE WITH CARE ✳</span>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="shell">
+  <a class="wordmark" href="#inicio" aria-label="Volver arriba"><span class="hollow">H<span>O</span>LLOW</span><span class="by">by tto<i>x</i>o</span></a>
+  <div class="mid">BEAUTIFUL THINGS.<br><span>EMPTY INSIDE.</span></div>
+  <a href="https://www.instagram.com/ttoxo_studio/" target="_blank" rel="noreferrer">INSTAGRAM ↗<br>@ttoxo_studio</a>
+  <div>© TTOXO 2027<br>MADRID, ES</div>
+ </div>
+</footer>
+
+<dialog id="lb" aria-label="Detalle de la obra">
+ <button class="x" id="lbx" aria-label="Cerrar">×</button>
+ <div class="lb"><div class="pic" id="lbpic"></div><div class="info" id="lbinfo"></div></div>
+</dialog>
+
+<script>
+{
+/* ── OBRAS ─────────────────────────────────────────────
+   Para añadir una obra: copia una línea y cambia los datos.
+   img: archivo dentro de la carpeta img/ (déjalo vacío si aún no hay foto).
+   estado: "En proceso", "Disponible", "Vendida" o "Colección privada".     */
+const hollow = [
+ {t:"HOLLOW № 01", y:"2026–27", tec:"Óleo sobre lienzo", m:"80 × 110 cm", estado:"Sale en febrero", img:"hollow-01.jpg"},
+ {t:"HOLLOW № 02", y:"2026–27", tec:"Óleo sobre lienzo", m:"80 × 110 cm", estado:"Sale en febrero", img:"hollow-02.jpg"},
+ {t:"HOLLOW № 03", y:"2027", tec:"Óleo sobre lienzo", m:"30 × 40 cm", estado:"Próximamente", img:""},
+ {t:"HOLLOW № 04", y:"2027", tec:"Óleo sobre lienzo", m:"30 × 40 cm", estado:"Próximamente", img:""},
+ {t:"HOLLOW № 05", y:"2027", tec:"Óleo sobre lienzo", m:"9 piezas · 30 × 30 cm", estado:"Próximamente", img:"", wide:true}
+];
+const obra = [
+ {t:"Snoopy globo", y:"", tec:"Óleo sobre lienzo", m:"", estado:"Vendida", img:""},
+];
+
+/* ── DIARIO ────────────────────────────────────────────
+   Para añadir una entrada: copia un bloque y ponlo el PRIMERO de la lista.
+   img: archivo de la carpeta img/ (o "" si no lleva foto).                  */
+const diario = [
+ {f:"1 DIC 2026", t:"Primer día", p:["Empiezo este diario hoy. He estado con los dos cuadros a la vez, la muñeca y la hucha. Me gusta pintarlos juntos, uno al lado del otro, porque así no se me separan: misma luz, mismo gris, la misma historia.","Todavía les queda mucho. Se ve el dibujo por debajo y a la porcelana le faltan capas, pero ya van tomando forma. Iré contando aquí cómo avanzan."], tags:"HOLLOW № 01 — 02", img:"diario-01-b.jpg"}
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chip = e => `<span class="chip ${e==="Disponible"?"av":e==="Vendida"?"sold":""}">${esc(e)}</span>`;
+const pic = w => w.img
+ ? `<img src="img/${esc(w.img)}" alt="${esc(w.t)}" loading="lazy">`
+ : `<div class="crate"><span>${w.estado==="Próximamente"||w.estado==="En proceso" ? "EN EL ESTUDIO<br>HANDLE WITH CARE" : "FOTO<br>PRÓXIMAMENTE"}</span></div>`;
+const card = (w, i, set) => `<button type="button" class="card${w.wide?" wide":""}" data-set="${set}" data-i="${i}">
+ <div class="pic">${pic(w)}</div>
+ <div class="meta"><span>${esc([w.y, w.m].filter(Boolean).join(" · ") || w.tec)}</span>${chip(w.estado)}</div>
+ <h3>${esc(w.t)}</h3></button>`;
+
+/* ── CUENTA ATRÁS ── cambia la fecha aquí (hora de Madrid) */
+const LANZAMIENTO = new Date("2027-02-01T00:00:00+01:00");
+const tick = () => {
+ const ms = Math.max(0, LANZAMIENTO - new Date());
+ const d = Math.floor(ms/864e5), hh = Math.floor(ms/36e5)%24, mm = Math.floor(ms/6e4)%60;
+ document.getElementById("cd-d").textContent = d;
+ document.getElementById("cd-h").textContent = String(hh).padStart(2,"0");
+ document.getElementById("cd-m").textContent = String(mm).padStart(2,"0");
+};
+tick(); setInterval(tick, 30000);
+
+const hg = document.getElementById("hollowGrid"), og = document.getElementById("obraGrid");
+hg.innerHTML = hollow.map((w,i) => card(w,i,"h")).join("");
+document.getElementById("entries").innerHTML = diario.map(e => `<article class="entry">
+ <time>${esc(e.f)}</time>
+ <div><h3>${esc(e.t)}</h3>${e.p.map(x => `<p>${esc(x)}</p>`).join("")}<span class="tags">${esc(e.tags)}</span></div>
+ ${e.img ? `<div class="figs">${[].concat(e.img).map(s => `<figure><img src="img/${esc(s)}" alt="${esc(e.t)}" loading="lazy"></figure>`).join("")}</div>` : "<span></span>"}
+</article>`).join("");
+const drawObra = f => { og.innerHTML = obra.map((w,i) => (f==="all"||w.estado===f) ? card(w,i,"o") : "").join(""); };
+drawObra("all");
+/* La sección Obra solo se muestra cuando al menos una obra tiene foto */
+if (obra.some(w => w.img)) { document.getElementById("obra").hidden = false; document.getElementById("navObra").hidden = false; }
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+ document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
+ drawObra(b.dataset.f);
+}));
+
+const lb = document.getElementById("lb");
+document.addEventListener("click", e => {
+ const c = e.target.closest(".card"); if (!c) return;
+ const w = (c.dataset.set==="h" ? hollow : obra)[+c.dataset.i];
+ document.getElementById("lbpic").innerHTML = w.img ? `<img src="img/${esc(w.img)}" alt="${esc(w.t)}">` : pic(w);
+ const rows = [["Año",w.y],["Técnica",w.tec],["Medidas",w.m],["Estado",w.estado]].filter(r => r[1]);
+ document.getElementById("lbinfo").innerHTML = `<p class="eyebrow" style="margin:0">${c.dataset.set==="h"?"Serie HOLLOW":"Obra"}</p><h3>${esc(w.t)}</h3>
+  <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+  <a class="link" href="#contacto">PREGUNTAR POR ESTA OBRA <span>↗</span></a>`;
+ if (lb.showModal) lb.showModal(); else lb.setAttribute("open","");
+});
+document.getElementById("lbx").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+document.getElementById("lbinfo").addEventListener("click", e => { if (e.target.closest('a[href="#contacto"]')) lb.close(); });
+
+const burger = document.getElementById("burger"), links = document.getElementById("links");
+burger.addEventListener("click", () => { const o = burger.getAttribute("aria-expanded") !== "true"; burger.setAttribute("aria-expanded", String(o)); links.classList.toggle("open", o); });
+links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { burger.setAttribute("aria-expanded","false"); links.classList.remove("open"); }));
+}
+</script>
+</body>
+</html>
