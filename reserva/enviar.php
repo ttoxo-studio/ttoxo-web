@@ -5,6 +5,55 @@
 $to = 'info@antoniomarin.art';
 $back = '/reserva/';
 
+// Envío de emails. Si existe el token de la Mail API de Hostinger (archivo
+// mail-token.php, fuera de Git), se envía desde el buzón real de
+// info@antoniomarin.art: firmado (DKIM), con copia en Enviados y sin caer en spam.
+// Si no hay token o la API falla, se usa mail() como antes.
+const BUZON_ID = 'AC1a3b153992ef726f975d97734d85'; // info@antoniomarin.art
+
+function enviarEmail($para, $asunto, $texto, $nombreRemitente, $replyTo = null) {
+    $tokenFile = __DIR__ . '/mail-token.php';
+    $token = is_file($tokenFile) ? (include $tokenFile) : '';
+    if (is_string($token) && $token !== '' && function_exists('curl_init')) {
+        $cuerpo = $texto;
+        if ($replyTo) {
+            $cuerpo .= "\n\n(Para contestar a esta persona, escribe a: $replyTo)";
+        }
+        $ch = curl_init('https://api.mail.hostinger.com/api/v1/mailboxes/' . BUZON_ID . '/send');
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 15,
+            CURLOPT_HTTPHEADER => [
+                'Authorization: Bearer ' . $token,
+                'Content-Type: application/json',
+                'Accept: application/json',
+            ],
+            CURLOPT_POSTFIELDS => json_encode([
+                'to' => [$para],
+                'displayName' => $nombreRemitente,
+                'subject' => $asunto,
+                'text' => $cuerpo,
+            ], JSON_UNESCAPED_UNICODE),
+        ]);
+        curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if ($code >= 200 && $code < 300) {
+            return true;
+        }
+        error_log("ttoxo reserva: Mail API devolvió $code, uso mail()");
+    }
+    $cab = [
+        'From: ' . $nombreRemitente . ' <info@antoniomarin.art>',
+        'Reply-To: ' . ($replyTo ?: 'info@antoniomarin.art'),
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
+    ];
+    return mail($para, '=?UTF-8?B?' . base64_encode($asunto) . '?=', $texto, implode("\r\n", $cab), '-finfo@antoniomarin.art');
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ' . $back);
     exit;
@@ -52,36 +101,22 @@ $cuerpo = "Nueva reserva desde ttoxo.art/reserva\n\n"
     . "Fecha: " . date('d/m/Y H:i') . "\n"
     . "Responde a este email para escribir directamente a $nombre.\n";
 
-$cabeceras = [
-    'From: ttoxo.art <' . $to . '>',
-    'Reply-To: ' . $nombre . ' <' . $email . '>',
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-];
-
-$ok = mail(
-    $to,
-    '=?UTF-8?B?' . base64_encode($asunto) . '?=',
-    $cuerpo,
-    implode("\r\n", $cabeceras),
-    '-f' . $to
-);
+$ok = enviarEmail($to, $asunto, $cuerpo, 'ttoxo.art', $nombre . ' <' . $email . '>');
 
 // Email automático al cliente con los datos de la señal por Bizum.
 if ($ok) {
     $datos = [
-        'HOLLOW № 01 (1.400 €)' => ['HOLLOW № 01', 'la obra', '1.400 €', '420 €', '980 €', 'Señal HOLLOW 01'],
-        'HOLLOW № 02 (1.400 €)' => ['HOLLOW № 02', 'la obra', '1.400 €', '420 €', '980 €', 'Señal HOLLOW 02'],
-        'Díptico № 01 + № 02 (2.600 €)' => ['el díptico HOLLOW № 01 + № 02', 'las obras', '2.600 € (en lugar de 2.800 €)', '780 €', '1.820 €', 'Señal HOLLOW díptico'],
+        'HOLLOW № 01 (1.400 €)' => ['HOLLOW № 01', 'la obra', '1.400 €', '420 €', '980 €', 'Señal HOLLOW 01', 'óleo sobre lienzo, 80 × 110 cm'],
+        'HOLLOW № 02 (1.400 €)' => ['HOLLOW № 02', 'la obra', '1.400 €', '420 €', '980 €', 'Señal HOLLOW 02', 'óleo y spray sobre lienzo, 80 × 110 cm'],
+        'Díptico № 01 + № 02 (2.600 €)' => ['el díptico HOLLOW № 01 + № 02', 'las obras', '2.600 € (en lugar de 2.800 €)', '780 €', '1.820 €', 'Señal HOLLOW díptico', 'óleo y óleo y spray sobre lienzo, 80 × 110 cm cada una'],
     ];
-    [$titulo, $lo, $precio, $senal, $resto, $concepto] = $datos[$obra];
+    [$titulo, $lo, $precio, $senal, $resto, $concepto, $tecnica] = $datos[$obra];
     $nombrePila = explode(' ', $nombre)[0];
     $asuntoC = 'Tu solicitud de reserva: ' . $titulo;
     $cuerpoC = "Hola, $nombrePila:\n\n"
         . "Muchas gracias por tu interés en $titulo. He recibido tu solicitud de reserva.\n\n"
         . "Resumen:\n"
-        . "· Obra: $titulo — óleo sobre lienzo, 80 × 110 cm, con bastidor y enmarcada\n"
+        . "· Obra: $titulo — $tecnica, con bastidor y enmarcada\n"
         . "· Precio: $precio\n"
         . "· Señal (30 %): $senal\n"
         . "· Resto: $resto, en efectivo el día de la entrega\n\n"
@@ -99,14 +134,7 @@ if ($ok) {
         . "Antonio Marín (ttoxo)\n"
         . "info@antoniomarin.art · @ttoxo_studio\n"
         . "https://ttoxo.art\n";
-    $cabC = [
-        'From: Antonio Marín (ttoxo) <' . $to . '>',
-        'Reply-To: ' . $to,
-        'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: 8bit',
-    ];
-    mail($email, '=?UTF-8?B?' . base64_encode($asuntoC) . '?=', $cuerpoC, implode("\r\n", $cabC), '-f' . $to);
+    enviarEmail($email, $asuntoC, $cuerpoC, 'Antonio Marín (ttoxo)');
 }
 
 header('Location: ' . $back . ($ok ? '?ok=1#caja' : '?error=1#caja'));
