@@ -72,9 +72,9 @@ function campo($k, $max) {
 }
 
 $obras = [
-    'HOLLOW № 01 (1.400 €)',
-    'HOLLOW № 02 (1.400 €)',
-    'Díptico № 01 + № 02 (2.600 €)',
+    'HOLLOW № 01',
+    'HOLLOW № 02',
+    'Díptico № 01 + № 02',
 ];
 
 $obra = campo('obra', 80);
@@ -90,8 +90,9 @@ if (!in_array($obra, $obras, true) || $nombre === '' || !filter_var($email, FILT
     exit;
 }
 
-$asunto = 'Nueva reserva HOLLOW: ' . $obra . ' — ' . $nombre;
-$cuerpo = "Nueva reserva desde ttoxo.art/reserva\n\n"
+$asunto = 'Piden precio HOLLOW: ' . $obra . ' — ' . $nombre;
+$cuerpo = "Nueva petición de precio desde ttoxo.art/reserva\n"
+    . "(Ya le ha llegado un email automático con el precio y los datos de la señal.)\n\n"
     . "Obra: $obra\n"
     . "Nombre: $nombre\n"
     . "Email: $email\n"
@@ -103,24 +104,25 @@ $cuerpo = "Nueva reserva desde ttoxo.art/reserva\n\n"
 
 $ok = enviarEmail($to, $asunto, $cuerpo, 'ttoxo.art', $nombre . ' <' . $email . '>');
 
-// Email automático al cliente con los datos de la señal por Bizum.
+// Email automático al cliente con el precio y los datos de la señal por Bizum.
+// Los precios solo aparecen aquí, nunca en la web.
 if ($ok) {
     $datos = [
-        'HOLLOW № 01 (1.400 €)' => ['HOLLOW № 01', 'la obra', '1.400 €', '420 €', '980 €', 'Señal HOLLOW 01', 'óleo sobre lienzo, 80 × 110 cm'],
-        'HOLLOW № 02 (1.400 €)' => ['HOLLOW № 02', 'la obra', '1.400 €', '420 €', '980 €', 'Señal HOLLOW 02', 'óleo y spray sobre lienzo, 80 × 110 cm'],
-        'Díptico № 01 + № 02 (2.600 €)' => ['el díptico HOLLOW № 01 + № 02', 'las obras', '2.600 € (en lugar de 2.800 €)', '780 €', '1.820 €', 'Señal HOLLOW díptico', 'óleo y óleo y spray sobre lienzo, 80 × 110 cm cada una'],
+        'HOLLOW № 01' => ['HOLLOW № 01', 'la obra', '1.400 €', '420 €', '980 €', 'Señal HOLLOW 01', 'óleo sobre lienzo, 80 × 110 cm'],
+        'HOLLOW № 02' => ['HOLLOW № 02', 'la obra', '1.400 €', '420 €', '980 €', 'Señal HOLLOW 02', 'óleo y spray sobre lienzo, 80 × 110 cm'],
+        'Díptico № 01 + № 02' => ['el díptico HOLLOW № 01 + № 02', 'las obras', '2.600 € (en lugar de 2.800 €)', '780 €', '1.820 €', 'Señal HOLLOW díptico', 'óleo y óleo y spray sobre lienzo, 80 × 110 cm cada una'],
     ];
     [$titulo, $lo, $precio, $senal, $resto, $concepto, $tecnica] = $datos[$obra];
     $nombrePila = explode(' ', $nombre)[0];
-    $asuntoC = 'Tu solicitud de reserva: ' . $titulo;
+    $asuntoC = 'Precio y reserva: ' . $titulo;
     $cuerpoC = "Hola, $nombrePila:\n\n"
-        . "Muchas gracias por tu interés en $titulo. He recibido tu solicitud de reserva.\n\n"
-        . "Resumen:\n"
+        . "Muchas gracias por tu interés en $titulo. Aquí tienes el precio y cómo reservarla.\n\n"
+        . "Detalles:\n"
         . "· Obra: $titulo — $tecnica, con bastidor y enmarcada\n"
         . "· Precio: $precio\n"
         . "· Señal (30 %): $senal\n"
         . "· Resto: $resto, en efectivo el día de la entrega\n\n"
-        . "Para que $lo quede reservada a tu nombre, haz un Bizum con la señal:\n"
+        . "Si quieres que $lo quede reservada a tu nombre, haz un Bizum con la señal:\n"
         . "· Bizum al 661 726 067 (Antonio Marín)\n"
         . "· Importe: $senal\n"
         . "· Concepto: $concepto – $nombrePila\n\n"
